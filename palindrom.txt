@@ -1,0 +1,21 @@
+DECLARE
+   n NUMBER := 121;
+   temp NUMBER;
+   r NUMBER := 0;
+   d NUMBER;
+BEGIN
+   temp := n;
+
+   WHILE n > 0 LOOP
+      d := MOD(n,10);
+      r := r*10 + d;
+      n := TRUNC(n/10);
+   END LOOP;
+
+   IF temp = r THEN
+      DBMS_OUTPUT.PUT_LINE('Palindrome');
+   ELSE
+      DBMS_OUTPUT.PUT_LINE('Not Palindrome');
+   END IF;
+END;
+/
